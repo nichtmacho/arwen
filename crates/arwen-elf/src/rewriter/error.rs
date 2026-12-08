@@ -9,7 +9,7 @@ pub enum ElfError {
     #[error("I/O error occurred while writing the file")]
     /// An I/O error occurred while writing the file.
     Io(#[from] io::Error),
-    #[error("A parse error occurred while reading the file")]
+    #[error(transparent)]
     /// A parse error occurred while reading the file.
     Parse(#[from] build::Error),
     #[error("A validation error occurred while writing the file")]
